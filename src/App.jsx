@@ -1,15 +1,9 @@
 import { useState } from 'react';
 
-const navItems = ['Buy crypto', 'Learn', 'Markets', 'Business'];
-const marketData = [
-  { name: 'Bitcoin', symbol: 'BTC', price: '$93,412.80', change: '+2.48%' },
-  { name: 'Ethereum', symbol: 'ETH', price: '$3,241.18', change: '+1.84%' },
-  { name: 'Solana', symbol: 'SOL', price: '$218.44', change: '+4.21%' },
-];
+const primaryLinks = ['Invest', 'Trade', 'Save', 'Spend', 'Learn'];
+const serviceLinks = ['Buy crypto', 'Staking', 'Crypto transfers', 'Business'];
 
-function ArrowUpRight() {
-  return <span aria-hidden="true">↗</span>;
-}
+function Arrow() { return <span aria-hidden="true">↗</span>; }
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -17,63 +11,41 @@ function App() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Luno home">
-          <span className="brand-mark">◒</span>
-          <span>Luno</span>
-        </a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-          <span /> <span />
-        </button>
+        <a className="wordmark" href="#home" aria-label="Luno home">luno<span className="wordmark-dot">.</span></a>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation"><span /><span /></button>
         <nav className={menuOpen ? 'main-nav open' : 'main-nav'}>
-          {navItems.map((item) => <a href={`#${item.toLowerCase().replace(' ', '-')}`} key={item}>{item}</a>)}
-          <a href="#login" className="login-link">Log in</a>
-          <a href="#signup" className="button button-small">Get started <ArrowUpRight /></a>
+          {primaryLinks.map((item) => <a href={`#${item.toLowerCase()}`} key={item}>{item}</a>)}
+          <a href="#learn">Learn & help</a>
+          <a href="#login" className="nav-muted">Log in</a>
+          <a href="#get-started" className="button button-small">Get started <Arrow /></a>
         </nav>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow">The future of money, made simple</p>
-          <h1>Make your <em>move</em> in crypto.</h1>
-          <p className="hero-text">Buy, sell, and manage crypto with a platform built to make every step feel clear.</p>
-          <div className="hero-actions">
-            <a className="button" href="#signup">Create account <ArrowUpRight /></a>
-            <a className="text-link" href="#learn">How it works <ArrowUpRight /></a>
-          </div>
-          <p className="trust-note"><span className="status-dot" /> Trusted by millions of people around the world</p>
+      <section className="hero reference-section" id="home">
+        <div className="hero-content">
+          <p className="eyebrow">A clearer way forward</p>
+          <h1>Finance for the <em>future.</em></h1>
+          <p className="hero-copy">Invest, manage, and move your money with a platform designed to make digital finance feel simple.</p>
+          <div className="hero-actions"><a className="button" href="#get-started">Start investing <Arrow /></a><a className="underlined" href="#how-it-works">See how it works <Arrow /></a></div>
         </div>
-        <div className="hero-visual" aria-label="Abstract crypto portfolio visualization">
-          <div className="orb orb-one" />
-          <div className="orb orb-two" />
-          <div className="portfolio-card">
-            <div className="card-topline"><span>Total balance</span><span className="positive">+8.42%</span></div>
-            <strong>$24,680.42</strong>
-            <div className="chart"><span /><span /><span /><span /><span /><span /><span /></div>
-            <div className="chart-labels"><span>May 01</span><span>May 30</span></div>
-          </div>
-          <div className="floating-chip chip-btc"><span>₿</span><div><b>Bitcoin</b><small>+2.48%</small></div></div>
-          <div className="floating-chip chip-eth"><span>◆</span><div><b>Ethereum</b><small>+1.84%</small></div></div>
-        </div>
+        <div className="hero-art" aria-hidden="true"><div className="sun" /><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /><div className="hero-token token-one">₿</div><div className="hero-token token-two">◆</div><div className="hero-token token-three">◎</div></div>
       </section>
 
-      <section className="ticker" aria-label="Market highlights">
-        <span className="ticker-label">Markets today</span>
-        {marketData.map((market) => <div className="ticker-item" key={market.symbol}><span className="coin-icon">{market.symbol === 'BTC' ? '₿' : '◆'}</span><b>{market.name}</b><span>{market.price}</span><strong>{market.change}</strong></div>)}
-      </section>
+      <section className="value-strip"><p>One platform for your next move</p><div><span>Invest</span><span>Save</span><span>Spend</span><span>Grow</span><span>Explore</span></div></section>
 
-      <section className="intro section" id="learn">
-        <div className="section-kicker">Built for the curious</div>
-        <div className="intro-grid"><h2>Crypto shouldn't feel <em>complicated.</em></h2><p>Whether you're making your first trade or building your next strategy, Luno gives you the tools and confidence to take control of your money.</p></div>
-      </section>
+      <section className="section intro" id="invest"><div className="section-label">01 / Invest</div><div className="split"><h2>Make money work <em>harder.</em></h2><div><p>Buy and sell a wide range of digital assets through a straightforward, secure experience built for everyday investors.</p><a className="underlined" href="#buy-crypto">Explore investing <Arrow /></a></div></div></section>
 
-      <section className="feature-grid section" id="buy-crypto">
-        <article className="feature-card feature-dark"><span className="feature-number">01</span><div><p className="eyebrow">Start here</p><h3>Buy crypto in minutes.</h3><p>Simple, transparent buying with the assets you want, when you want them.</p><a className="card-link" href="#signup">Explore buying <ArrowUpRight /></a></div><div className="mini-visual coin-stack"><span>₿</span><span>◆</span><span>◎</span></div></article>
-        <article className="feature-card feature-mint"><span className="feature-number">02</span><div><p className="eyebrow">Stay in control</p><h3>See the bigger picture.</h3><p>Track your portfolio, discover market insights, and make informed decisions.</p><a className="card-link" href="#markets">View markets <ArrowUpRight /></a></div><div className="mini-visual line-visual"><i /><i /><i /><i /><i /></div></article>
-        <article className="feature-card feature-lilac"><span className="feature-number">03</span><div><p className="eyebrow">Keep learning</p><h3>Knowledge is power.</h3><p>Clear guides and useful insights to help you understand what's next.</p><a className="card-link" href="#learn">Visit Luno Learn <ArrowUpRight /></a></div><div className="mini-visual book-visual">✦</div></article>
-      </section>
+      <section className="product-band dark-band" id="trade"><div className="band-copy"><p className="eyebrow">Built for action</p><h2>Trade with <em>confidence.</em></h2><p>See the market clearly, make informed decisions, and keep your portfolio in one place.</p><a className="button button-light" href="#markets">View markets <Arrow /></a></div><div className="market-panel"><div className="panel-heading"><span>Portfolio</span><b>+8.42%</b></div><strong>$24,680.42</strong><div className="market-line"><i /><i /><i /><i /><i /><i /><i /><i /></div><div className="panel-footer"><span>BTC / USD</span><span>Live market</span></div></div></section>
 
-      <section className="cta section" id="signup"><div><p className="eyebrow">Your journey starts here</p><h2>Ready to make your move?</h2></div><a className="button button-light" href="#top">Create your free account <ArrowUpRight /></a></section>
-      <footer className="site-footer"><a className="brand" href="#top"><span className="brand-mark">◒</span><span>Luno</span></a><p>Making crypto accessible to everyone.</p><span>© 2026 Luno</span></footer>
+      <section className="section cards-section" id="save"><div className="section-label">02 / More ways to grow</div><div className="cards-grid"><article className="info-card mint-card"><span className="card-index">01</span><div><h3>Grow your crypto.</h3><p>Put eligible assets to work and earn rewards while you hold them.</p><a className="underlined" href="#staking">Explore rewards <Arrow /></a></div><div className="card-symbol">↗</div></article><article className="info-card lilac-card"><span className="card-index">02</span><div><h3>Move at your pace.</h3><p>Simple transfers and clear tools for managing your digital money.</p><a className="underlined" href="#transfers">Explore transfers <Arrow /></a></div><div className="card-symbol">→</div></article><article className="info-card orange-card"><span className="card-index">03</span><div><h3>Keep learning.</h3><p>Build confidence with practical guides, market context, and useful answers.</p><a className="underlined" href="#learn">Visit Learn & help <Arrow /></a></div><div className="card-symbol">✦</div></article></div></section>
+
+      <section className="security-section" id="safety"><div className="section-label">03 / Security</div><div className="split security-split"><h2>Your money, <em>protected.</em></h2><div><p>Security is part of every layer of the experience, from account controls to asset protection and transparent reporting.</p><div className="security-list"><span>Offline storage</span><span>Account controls</span><span>Transparent reserves</span><span>Secure by design</span></div><a className="underlined" href="#security">How we keep you safe <Arrow /></a></div></div></section>
+
+      <section className="app-section" id="spend"><div className="app-copy"><p className="eyebrow">Your money, wherever you are</p><h2>Everything in <em>your hands.</em></h2><p>Manage your portfolio, follow the market, and make your next move from the Luno app.</p><div className="store-buttons"><a href="#app-store" className="store-button"><small>Download on the</small><b>App Store</b></a><a href="#google-play" className="store-button"><small>GET IT ON</small><b>Google Play</b></a></div></div><div className="phone"><div className="phone-screen"><span className="phone-logo">luno.</span><strong>$24,680</strong><small>Total balance</small><div className="phone-chart" /></div></div></section>
+
+      <section className="cta-section" id="get-started"><p className="eyebrow">Ready when you are</p><h2>Make your next move.</h2><a className="button button-light" href="#signup">Create your account <Arrow /></a></section>
+
+      <footer className="site-footer" id="learn"><div className="footer-top"><a className="wordmark" href="#home">luno<span className="wordmark-dot">.</span></a><p>Digital finance, made clearer.</p></div><div className="footer-columns"><div><b>Invest</b><a href="#buy-crypto">Buy crypto</a><a href="#trade">Trade</a><a href="#staking">Staking</a></div><div><b>Explore</b><a href="#learn">Learn & help</a><a href="#markets">Markets</a><a href="#business">Business</a></div><div><b>Company</b><a href="#about">About Luno</a><a href="#careers">Careers</a><a href="#news">Newsroom</a></div><div><b>Trust</b><a href="#safety">Safety</a><a href="#security">Security</a><a href="#legal">Legal</a></div></div><div className="footer-bottom"><span>© 2026 Luno</span><span>Designed for a more open financial future.</span></div></footer>
     </main>
   );
 }
